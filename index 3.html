@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>غرفة الأسئلة</title>
+<meta name="description" content="سوّ غرفة، أرسل الرابط، واسأل أصحابك أسئلة بمؤقت.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b1437">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1437;--card:#15225a;--card2:#1e2f75;--line:#2d4192;--ink:#f4f7ff;--soft:#b3c0ee;--yel:#ffd60a;--tur:#2ee6d0;--red:#ff5468;--ok:#3ddc84}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:500 17px/1.6 Cairo,Tajawal,"Segoe UI",Tahoma,sans-serif;min-height:100dvh;overflow-x:clip;background:radial-gradient(90% 45% at 50% 0,#22368c 0,transparent 100%) no-repeat var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,p{margin:0}
+h1{font-weight:900;font-size:clamp(38px,12vw,54px);line-height:1.25}
+h2{font-weight:900;font-size:24px;line-height:1.35}
+.soft{color:var(--soft)}.small{font-size:15px}.center{text-align:center}
+#top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;max-width:560px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;background:linear-gradient(#0b1437e6 70%,transparent)}
+#top b{font-weight:900;color:var(--yel);margin-inline-end:auto}
+.ico{min-width:48px;height:48px;border:0;border-radius:16px;background:var(--card);cursor:pointer;display:grid;place-items:center;padding:0 12px;font-weight:700;font-size:15px}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#net{background:var(--red);color:#22040a;text-align:center;font-weight:700;padding:6px 16px}
+#app{max-width:560px;margin:auto;padding:8px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:16px}
+.card{background:var(--card);border-radius:24px;padding:18px;display:grid;gap:12px}
+.btn{min-height:58px;width:100%;border:0;border-radius:20px;padding:10px 18px;font-weight:900;font-size:19px;cursor:pointer;background:var(--yel);color:#1c1700;box-shadow:0 5px 0 #b38f00;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b38f00}
+.btn.t{background:var(--tur);color:#00251f;box-shadow:0 5px 0 #149382}
+.btn.g{background:var(--card2);color:var(--ink);box-shadow:0 5px 0 #101b4c}
+.btn.r{background:var(--red);color:#22040a;box-shadow:0 5px 0 #a52a3a}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:12px}.row>*{flex:1}
+:focus-visible{outline:3px solid var(--tur);outline-offset:3px}
+label{font-weight:700;display:block}
+.in{width:100%;min-height:58px;border-radius:18px;border:2px solid var(--line);background:#0c1748;padding:12px 16px;font-size:19px;font-weight:700;resize:none}
+.in::placeholder{color:#8696d2;font-weight:500}
+.in:focus{outline:0;border-color:var(--tur)}
+.in:disabled{opacity:.65}
+.err{color:#ff98a5;font-weight:700}.err:empty{display:none}
+.code{font-weight:900;font-size:clamp(46px,15vw,68px);line-height:1.1;letter-spacing:.12em;padding-inline-start:.12em;color:var(--yel);direction:ltr;text-align:center}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:16px;padding:8px 14px;min-height:54px}
+.list .n{flex:1;font-weight:700;overflow-wrap:anywhere}
+.list .me{color:var(--tur)}
+.pts{font-weight:900;color:var(--yel);white-space:nowrap}
+.mini{min-width:44px;height:44px;border:0;border-radius:13px;background:#ffffff1c;cursor:pointer;font-weight:900;padding:0 12px;flex:none;color:var(--ink)}
+.mini.on.y{background:var(--ok);color:#00260f}.mini.on.x{background:var(--red);color:#22040a}
+.ans{flex-wrap:wrap}.ans .w{flex:1 1 84px}.ans .w b{display:block;font-size:20px;font-weight:900;line-height:1.35;overflow-wrap:anywhere}
+.ans .w span{font-size:15px;color:var(--soft)}
+.list li.good{box-shadow:inset 0 0 0 2px var(--ok)}.list li.bad b{opacity:.65}.grs{display:grid;gap:10px}.grs h2{font-size:20px;margin-top:6px}.grs h2.ok{color:var(--ok)}.grs h2.rep{color:var(--yel)}
+.list li.grp{display:grid;gap:6px;padding:12px 14px}.gh,.gm{display:flex;align-items:center;gap:10px}.gh b{flex:1;font-size:20px;font-weight:900;overflow-wrap:anywhere}.gm{border-top:1px solid var(--line);padding-top:6px}
+.mini.here{background:var(--tur);color:#00251f}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.modes button{border-radius:16px;border:2px solid var(--line);background:#0c1748;padding:12px;cursor:pointer;font-size:15px;line-height:1.45}.modes b{display:block;font-size:18px;font-weight:900}.modes button.on{background:var(--tur);border-color:var(--tur);color:#00251f}.lnk{margin:0;background:#0c1748;border-radius:14px;padding:10px 14px;font-size:15px;overflow-wrap:anywhere;text-align:center;user-select:all}
+.step{display:flex;gap:6px}.sug{background:#3b3410;border-radius:16px;padding:12px 14px;display:grid;gap:10px}
+a.btn{display:grid;place-items:center;text-decoration:none;text-align:center}.btn.wa{background:#25d366;color:#00260f;box-shadow:0 5px 0 #16873f}
+.txt{background:none;border:0;color:var(--soft);min-height:44px;text-decoration:underline;cursor:pointer}
+.sug .in{background:#0c1748}.sug .btn{margin-bottom:5px}
+.av{font-style:normal;font-weight:900;flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#0b1437;font-size:19px;line-height:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.chips button{flex:none;min-height:44px;border:0;border-radius:14px;background:var(--card2);padding:0 14px;font-weight:700;font-size:15px;cursor:pointer}
+.ver{border-radius:24px;padding:18px;text-align:center;display:grid;animation:pop .45s}.ver b{font-size:28px;font-weight:900;line-height:1.35}.ver.yes{background:var(--ok);color:#00260f}.ver.no{background:var(--card2)}
+@keyframes pop{0%{transform:scale(.7);opacity:0}65%{transform:scale(1.05)}}
+#app>*{animation:rise .3s backwards}#app>:nth-child(2){animation-delay:.05s}#app>:nth-child(3){animation-delay:.1s}#app>.ver{animation:pop .45s}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.times button{min-height:56px;border-radius:16px;border:2px solid var(--line);background:#0c1748;font-weight:900;font-size:20px;cursor:pointer}
+.times button.on{background:var(--tur);border-color:var(--tur);color:#00251f}
+.ring{position:relative;width:min(46vw,190px);aspect-ratio:1;margin:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring .a{stroke:var(--card2)}.ring .b{stroke:var(--tur);stroke-linecap:round;stroke-dasharray:326.7}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:clamp(40px,15vw,68px);line-height:1;font-variant-numeric:tabular-nums}
+.ring.s{width:104px;margin:0;flex:none}.ring.s b{font-size:36px}
+.ring.hot .b{stroke:var(--red)}.ring.hot b{color:var(--red)}.ring.hot{animation:pulse 1s infinite}
+@keyframes pulse{0%{transform:scale(1.09)}45%,100%{transform:scale(1)}}
+.q{font-weight:900;font-size:clamp(25px,7.5vw,36px);line-height:1.35;text-align:center;overflow-wrap:anywhere}
+.sent{background:#123f55;color:var(--tur);border-radius:16px;padding:10px;text-align:center;font-weight:900}
+.sent.bad{background:#4a1a35;color:#ff98a5}
+/* لوحة المفاتيح مفتوحة: نصغّر المؤقت ونقربه من خانة الإجابة */
+.kb #app{gap:8px;padding-top:0}.kb .play .ring{width:78px}.kb .play .ring b{font-size:28px}.kb .play .q{font-size:21px}.kb .play{gap:8px}
+.play{display:grid;gap:16px}
+.dt{display:block}.dt summary{cursor:pointer;min-height:32px}.dt .list{margin-top:12px}
+.steps{margin:0;padding-inline-start:22px;display:grid;gap:10px}
+.pod{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-top:12px}
+.pod div{display:grid;justify-items:center;gap:4px;text-align:center}
+.pod b{overflow-wrap:anywhere;line-height:1.3}
+.pod i{font-style:normal;width:100%;border-radius:18px 18px 0 0;display:grid;place-items:center;font-weight:900;font-size:40px;color:#0b1437}
+.p1 i{height:150px;background:var(--yel)}.p2 i{height:108px;background:var(--tur)}.p3 i{height:78px;background:#a9b7ec}
+.cf{position:fixed;top:-20px;width:11px;height:17px;border-radius:3px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(900deg)}}
+.spin{width:54px;height:54px;border-radius:50%;border:7px solid var(--card2);border-top-color:var(--yel);margin:28vh auto 12px;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.bub{display:flex;justify-content:center;gap:10px;margin:22px 0 6px}
+.bub span{width:74px;height:74px;border-radius:26px 26px 26px 6px;display:grid;place-items:center;font-weight:900;font-size:40px;line-height:1;background:var(--tur);color:#00251f;transform:rotate(-7deg)}
+.bub span:nth-child(2){background:var(--yel);color:#1c1700;transform:translateY(-14px) rotate(5deg);border-radius:26px 26px 6px 26px}
+.bub span:nth-child(3){background:var(--red);color:#22040a}
+dialog{border:0;border-radius:26px;background:var(--card);color:var(--ink);padding:22px;width:min(92vw,420px)}
+dialog::backdrop{background:#050a20cc}
+dialog form{display:grid;gap:16px}
+#toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:92vw;background:var(--ink);color:#0b1437;font-weight:700;border-radius:16px;padding:10px 18px;z-index:20}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.cf{display:none}}
+</style>
+</head>
+<body>
+<div id="top" hidden><b id="tcode"></b><button class="ico" id="mute" type="button"></button><button class="ico" id="exit" type="button" data-a="leave">خروج</button></div>
+<div id="net" role="status" hidden></div>
+<main id="app"><div class="spin"></div><p class="center soft">لحظة…</p></main>
+<dialog id="dlg"><form method="dialog"><h2 id="dt"></h2><input class="in" id="di" inputmode="numeric" aria-label="النقاط"><div class="row"><button class="btn" value="ok" id="dy">تأكيد</button><button class="btn g" value="no" formnovalidate>رجوع</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script type="module">
+/* الربط بين الجوالات: خوادم رسائل عامة مجانية بدون حساب. نتصل بها كلها مع بعض، فلو طاح واحد يكمل الباقي.
+   جوال المضيف هو الحَكم: عنده النقاط والوقت والإجابات. والإجابة تتشفر بمفتاح ما يفتحه إلا جوال المضيف. */
+const SERVERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+
+const $ = id => document.getElementById(id), app = $('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const store = { get(k){ try { return localStorage.getItem('ghurfa-' + k) } catch { return null } }, set(k,v){ try { localStorage.setItem('ghurfa-' + k, v) } catch {} } };
+const load = k => { try { return JSON.parse(store.get(k)) } catch { return null } };
+const S = { id:null, tok:null, code:null, room:null, host:false, view:null, msg:null, asking:false, qDraft:'', secs:30, merging:null, off:0, rtt:Infinity,
+  draft:null, sent:null, wait:null, joinName:null, joinErr:'', v:0, heard:0, links:[], left:false };
+let G = null; // بيانات المضيف الكاملة، في جواله فقط
+let K = null; // مفاتيح الغرفة
+
+/* ---------- توحيد الكلمات: بقرة = بقر = البقرة = بقرات = أبقار ---------- */
+const PL = Object.fromEntries('كلاب كلب|اسود اسد|نمور نمر|فهود فهد|ذياب ذيب|خيول خيل|احصنه حصان|جمال جمل|خراف خروف|خرفان خروف|ارانب ارنب|تيوس تيس|ثيران ثور|حمير حمار|طيور طير|صقور صقر|نسور نسر|قرود قرد|حيتان حوت|ديوك ديك|غزلان غزال|تماسيح تمساح|ثعابين ثعبان|ثعالب ثعلب|عصافير عصفور|فيران فار|عناكب عنكبوت|دلافين دلفين|بيوت بيت|كتب كتاب|كراسي كرسي|ابواب باب|شبابيك شباك|مفاتيح مفتاح|رجال رجل|بنات بنت|مدن مدينه|دول دوله|جبال جبل|بحار بحر|نجوم نجم|ورود ورد|دروس درس|مدارس مدرسه|شوارع شارع|صحون صحن|ملاعق ملعقه|كور كوره|جوالات جوال|ساعات ساعه'.split('|').map(p => p.split(' ')));
+const SKIP = new Set(['دوله', 'سلطنه', 'مملكه', 'جمهوريه', 'مدينه', 'عربيه', 'متحده', 'the', 'a']);
+const digits = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function stem(w){
+  w = PL[w] || w; w = w.replace(/^ا(\p{L})(\p{L})ا(\p{L})$/u, '$1$2$3');
+  for (let i = 0; i < 3; i++){
+    const n = w.length, x = /ه$/.test(w) && n >= 3 || /ا$/.test(w) && n >= 4 || /[a-z]s$/.test(w) && n >= 4 ? 1 : /ات$/.test(w) && n >= 5 || /(ين|ون)$/.test(w) && n >= 6 && !/ت(ين)$/.test(w) ? 2 : /(تين|تان)$/.test(w) && n >= 6 ? 3 : 0;
+    if (!x) break; w = w.slice(0, -x);
+  }
+  return PL[w] || w;
+}
+function words(t){
+  const l = digits(t).normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/[ىئ]/g, 'ي').replace(/ؤ/g, 'و').replace(/ء/g, '')
+    .replace(/عبد\s+ال/g, 'عبدال').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(w => w.replace(/^ال(?=..)/, ''));
+  const k = l.filter(w => !SKIP.has(w)); return (k.length ? k : l).map(w => stem(w.replace(/(\p{L})\1+/gu, '$1')));
+}
+const norm = t => words(t).join('') || t.trim();
+const bones = s => s.replace(/[اوي]/g, '');
+function near(a, b){ // تشابه نسأل المضيف عنه، وما ندمجه لحالنا
+  const x = words(a), y = words(b), p = x.join(''), q = y.join('');
+  if (p === q) return true;
+  if (x.length !== y.length && (x.every(w => y.includes(w)) || y.every(w => x.includes(w)))) return true;
+  if (bones(p).length > 1 && bones(p) === bones(q)) return true;
+  if (Math.min(p.length, q.length) < 4 || p[0] !== q[0] || Math.abs(p.length - q.length) > 1) return false;
+  let i = 0; while (p[i] === q[i]) i++; const c = p.slice(i), d = q.slice(i);
+  return c.slice(1) === d.slice(1) || c.slice(1) === d || c === d.slice(1) || (c[0] === d[1] && c[1] === d[0] && c.slice(2) === d.slice(2));
+}
+
+/* ---------- أدوات ---------- */
+let toastT; function toast(t){ $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 2600) }
+function ask(title, yes, num){
+  const d = $('dlg'); $('dt').textContent = title; $('dy').textContent = yes; $('di').hidden = num === undefined; $('di').value = num ?? '';
+  d.returnValue = 'no'; d.showModal(); if (num !== undefined) $('di').select();
+  return new Promise(r => d.addEventListener('close', () => r(d.returnValue === 'ok' ? (num === undefined ? true : $('di').value) : null), { once:true }));
+}
+const cleanName = s => String(s).normalize('NFC').replace(/[\u064B-\u0652\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return [...crypto.getRandomValues(new Uint8Array(5))].map(b => A[b % 32]).join('') };
+// الملف المفتوح من الجوال أو داخل معاينة ما له رابط يفتح عند غيرك، فنطلب رابط الموقع بدل ما نعطي رابط ميت
+const WEB = /^https?:$/.test(location.protocol) && self === top;
+const site = () => WEB ? location.href.split(/[?#]/)[0] : store.get('site');
+const linkFor = c => site() ? site() + '?room=' + c : '';
+const invite = () => `ادخل معي غرفة الأسئلة\nرمز الغرفة: ${S.code}\n${linkFor(S.code)}`;
+const AV = ['#ffd60a', '#2ee6d0', '#ff8a5c', '#9db4ff', '#ff8fc7', '#8be36b', '#ffb84d', '#c9a2ff'];
+const av = (id, name) => `<i class="av" aria-hidden="true" style="background:${AV[parseInt(String(id).slice(0, 6), 16) % 8 || 0]}">${esc([...String(name)][0])}</i>`;
+const LET = [...'ابتجحخدرزسشصعغفقكلمنهوي'], CAT = ['حيوان', 'اسم ولد', 'اسم بنت', 'أكلة', 'دولة', 'مدينة', 'شي في البيت', 'مهنة', 'ماركة', 'فاكهة أو خضار'], ANY = ['عطني دولة خليجية', 'عطني لون', 'شي تلقاه في المطبخ', 'شي تاخذه معك للبر', 'نادي سعودي', 'شي لونه أخضر', 'شي يطير', 'أكلة سعودية', 'شي تلقاه في المدرسة', 'رياضة', 'شي بارد', 'تطبيق في جوالك'];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const now = () => Date.now() + (S.host ? 0 : S.off);
+const ranked = () => [...S.room.p].sort((a, b) => b.score - a.score);
+const mine = () => S.room.p.some(p => p.id === S.id);
+
+/* ---------- التشفير ---------- */
+const sub = crypto.subtle, te = new TextEncoder(), td = new TextDecoder(), EC = { name:'ECDH', namedCurve:'P-256' }, SG = { name:'ECDSA', namedCurve:'P-256' }, SH = { name:'ECDSA', hash:'SHA-256' };
+const b64 = u => { let s = ''; for (const b of new Uint8Array(u)) s += String.fromCharCode(b); return btoa(s) }, un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = u => [...new Uint8Array(u)].map(b => b.toString(16).padStart(2, '0')).join('');
+const idOf = async tok => hex(await sub.digest('SHA-256', te.encode(tok))).slice(0, 12);
+async function seal(key, o){ const iv = crypto.getRandomValues(new Uint8Array(12)), c = new Uint8Array(await sub.encrypt({ name:'AES-GCM', iv }, key, te.encode(JSON.stringify(o)))), r = new Uint8Array(12 + c.length); r.set(iv); r.set(c, 12); return r }
+const unseal = async (key, u) => JSON.parse(td.decode(await sub.decrypt({ name:'AES-GCM', iv:u.slice(0, 12) }, key, u.slice(12))));
+async function roomKeys(code){ // المفتاح وعنوان الغرفة يطلعون من الرمز، فاللي ما عنده الرمز ما يقرأ شي
+  const m = await sub.importKey('raw', te.encode(code), 'PBKDF2', false, ['deriveBits']), b = await sub.deriveBits({ name:'PBKDF2', hash:'SHA-256', salt:te.encode('ghurfat-alasila-1'), iterations:80000 }, m, 384);
+  return { aes: await sub.importKey('raw', b.slice(0, 32), 'AES-GCM', false, ['encrypt', 'decrypt']), topic:'ghurfa1/' + hex(b.slice(32)), peers:new Map() };
+}
+const pair = async (priv, pub) => sub.deriveKey({ name:'ECDH', public: await sub.importKey('raw', pub, EC, false, []) }, priv, { name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+
+/* ---------- عميل MQTT صغير عبر WebSocket ---------- */
+function connect(url, topics, onMsg, onUp){
+  let ws, buf = new Uint8Array(0), ok = false, dead = false, delay = 1000, last = 0, retry, guard;
+  const str = s => { const b = te.encode(s); return [b.length >> 8, b.length & 255, ...b] };
+  const pkt = (h, body) => { const l = []; let n = body.length; do { let d = n & 127; n >>= 7; l.push(n ? d | 128 : d) } while (n); if (ws.readyState === 1) ws.send(new Uint8Array([h, ...l, ...body])) };
+  function open(){
+    clearTimeout(retry); if (dead) return; buf = new Uint8Array(0);
+    try { ws = new WebSocket(url, 'mqtt') } catch { return }
+    const me = ws; ws.binaryType = 'arraybuffer'; last = Date.now();
+    guard = setTimeout(() => { if (!ok) me.close() }, 9000);
+    ws.onopen = () => pkt(0x10, [...str('MQTT'), 4, 2, 0, 60, ...str('gh' + hex(crypto.getRandomValues(new Uint8Array(9))))]);
+    ws.onmessage = e => {
+      last = Date.now(); const n = new Uint8Array(buf.length + e.data.byteLength); n.set(buf); n.set(new Uint8Array(e.data), buf.length); buf = n;
+      for (;;){
+        let i = 1, len = 0, sh = 0, d; if (buf.length < 2) return;
+        do { if (i >= buf.length) return; d = buf[i++]; len |= (d & 127) << sh; sh += 7 } while (d & 128);
+        if (buf.length < i + len) return;
+        const h = buf[0], b = buf.slice(i, i + len); buf = buf.slice(i + len);
+        if (h >> 4 === 2){ if (b[1] !== 0) return me.close(); ok = true; delay = 1000; pkt(0x82, [0, 1, ...topics.flatMap(t => [...str(t), 0])]) }
+        else if (h >> 4 === 9) onUp();
+        else if (h >> 4 === 3){ const t = b[0] << 8 | b[1], o = 2 + t + (h & 6 ? 2 : 0); onMsg(td.decode(b.slice(2, 2 + t)), b.slice(o), !!(h & 1)) }
+      }
+    };
+    ws.onclose = () => { clearTimeout(guard); if (me !== ws) return; ok = false; if (!dead){ clearTimeout(retry); retry = setTimeout(open, delay + Math.random() * 500); delay = Math.min(delay * 2, 12000) } };
+  }
+  open();
+  const beat = setInterval(() => { if (ok) Date.now() - last > 50000 ? ws.close() : pkt(0xC0, []) }, 20000);
+  return { get ok(){ return ok }, pub:(t, p, r) => ok && pkt(r ? 0x31 : 0x30, [...str(t), ...p]), wake(){ if (!ok && ws?.readyState !== 0){ delay = 1000; open() } }, stop(){ dead = true; clearInterval(beat); clearTimeout(retry); try { ws.close() } catch {} } };
+}
+const publish = (t, bytes, keep) => S.links.forEach(l => l.pub(K.topic + t, bytes, keep));
+const online = () => S.links.some(l => l.ok);
+
+/* ---------- المضيف ---------- */
+const save = () => { store.set('room-' + G.code, JSON.stringify(G)); store.set('last', G.code) };
+async function signed(o){ const c = await seal(K.aes, o), s = new Uint8Array(await sub.sign(SH, K.sign, c)), r = new Uint8Array(64 + c.length); r.set(s); r.set(c, 64); return r }
+let pushT, dirty = false;
+function push(){ save(); render(); if (!pushT) pushT = setTimeout(beat, 50) }
+async function beat(){ // نرسل حالة الغرفة للكل. الإجابات ما تنرسل إلا بعد الكشف
+  clearTimeout(pushT); pushT = null; if (!G) return;
+  G.v = Math.max(G.v + 1, Date.now());
+  const show = G.status === 'question' || G.status === 'ended';
+  publish('/s', await signed({ v:G.v, sign:G.signPub, box:G.boxPub, host:G.host, status:G.status, round:G.round, q:G.q, secs:G.secs, start:G.start, end:G.end,
+    p:G.p.map(p => ({ id:p.id, name:p.name, score: show ? p.shown : p.score })), out:G.out, got:Object.fromEntries(Object.entries(G.ans).map(([i, a]) => [i, a.n])), res: G.status === 'revealed' ? G.res : null }), true);
+}
+async function hostGot(bytes){
+  const o = JSON.parse(td.decode(bytes)); let key = K.peers.get(o.k);
+  if (!key){ key = await pair(K.box, un(o.k)); if (K.peers.size > 300) K.peers.clear(); K.peers.set(o.k, key) }
+  const m = await unseal(key, un(o.c)), t = Date.now(); if (typeof m.tok !== 'string' || m.tok.length > 80) return;
+  const id = await idOf(m.tok), p = G.p.find(x => x.id === id), no = async why => publish('/e', await signed({ t:'no', to:id, why }));
+  if (m.t === 'ping') return publish('/e', await signed({ t:'pong', to:id, a:m.a, h:t }));
+  if (m.t === 'join'){
+    if (p) return; const name = cleanName(m.name); if (!name) return;
+    if (G.out.includes(id)) return no('out'); if (G.status === 'finished') return no('closed'); if (G.p.length >= 60) return no('full');
+    if ([G.host, ...G.p.map(x => x.name)].some(x => x.toLowerCase() === name.toLowerCase())) return no('dup');
+    G.p.push({ id, name, score:0, shown:0 }); return push();
+  }
+  if (!p) return;
+  if (m.t === 'leave'){ drop(id); return push() }
+  if (m.t === 'ans' && G.status === 'question' && m.round === G.round && t <= G.end + 1200 && Number.isFinite(m.n) && m.n > (G.ans[id]?.n ?? 0)){ // المتأخر ما ينقبل
+    const text = String(m.text).trim().slice(0, 100); if (!text) return; G.ans[id] = { text, n:m.n, at:G.ans[id]?.at ?? t }; push();
+  }
+}
+const drop = id => { G.p = G.p.filter(p => p.id !== id); delete G.ans[id]; delete G.pts[id] };
+
+/* ---------- اللاعب ---------- */
+let mineKeys;
+async function toHost(o){
+  if (!K.hostBox || S.host) return; mineKeys ??= await sub.generateKey(EC, false, ['deriveKey']); K.my ??= b64(await sub.exportKey('raw', mineKeys.publicKey)); K.shared ??= await pair(mineKeys.privateKey, un(K.hostBox));
+  publish('/h', te.encode(JSON.stringify({ k:K.my, c:b64(await seal(K.shared, { ...o, tok:S.tok })) })));
+}
+async function playerGot(topic, u, retained){
+  const sig = u.slice(0, 64), c = u.slice(64), o = await unseal(K.aes, c), pin = K.pin || o.sign; if (!pin) return;
+  const vk = K.vk && K.pin ? K.vk : await sub.importKey('raw', un(pin), SG, false, ['verify']);
+  if (!await sub.verify(SH, vk, sig, c)) return; // رسالة مو من المضيف
+  if (topic.endsWith('/e')){
+    if (!K.pin || o.to !== S.id) return; S.heard = Date.now();
+    if (o.t === 'pong'){ const b = Date.now(), r = b - o.a; if (r >= 0 && r < S.rtt){ S.rtt = r; S.off = o.h - (o.a + b) / 2 } S.pongs = (S.pongs || 0) + 1 }
+    if (o.t === 'no' && S.joinName){ S.joinName = null; if (o.why === 'dup' || o.why === 'full') S.joinErr = o.why === 'dup' ? 'هالاسم مأخوذ في الغرفة، اختر اسم ثاني.' : 'الغرفة ممتلئة.'; else S.msg = { t: o.why === 'out' ? 'المضيف أخرجك من الغرفة.' : 'هالغرفة مقفلة، اللعبة انتهت.' }; render() }
+    return;
+  }
+  if (!retained) S.heard = Date.now();
+  if (!K.pin){ K.pin = pin; K.vk = vk; store.set('pin-' + S.code, pin) }
+  if (o.v <= S.v) return; S.v = o.v; K.hostBox = o.box;
+  if (S.msg?.soft) S.msg = null;
+  if (S.room?.round !== o.round){ const a = load('ans-' + S.code); S.wait = a?.round === o.round ? a : null; S.draft = S.wait?.text ?? null; S.sent = null; S.lastTick = null; S.autoSent = false }
+  if (S.room?.end !== o.end) S.autoSent = false;
+  if (o.status === 'question' && S.room && S.room.round !== o.round) try { navigator.vibrate?.(120) } catch {}
+  S.room = o; if (S.wait && o.got[S.id] === S.wait.n){ S.sent = S.wait.text; S.wait.ok = true }
+  if (S.joinName && mine()){ S.joinName = null } render();
+}
+function submit(){
+  const t = (S.draft || '').trim(); if (!t || over() || t === S.sent || t === S.wait?.text && !S.wait.ok) return;
+  S.wait = { round:S.room.round, text:t, n:Date.now() }; store.set('ans-' + S.code, JSON.stringify(S.wait)); send(); render();
+}
+const send = () => toHost({ t:'ans', round:S.wait.round, text:S.wait.text, n:S.wait.n });
+
+/* ---------- الدخول للغرفة ---------- */
+async function enter(code){
+  S.links.forEach(l => l.stop()); S.links = [];
+  if (!/^[A-Z2-9]{5}$/.test(code)) return fail('رمز الغرفة غير صحيح.');
+  Object.assign(S, { code, room:null, msg:null, v:0, heard:0, host:false, asking:false }); show('load');
+  K = await roomKeys(code); G = load('room-' + code);
+  if (G){
+    S.host = true; S.room = G; K.sign = await sub.importKey('jwk', G.signKey, SG, false, ['sign']); K.box = await sub.importKey('jwk', G.boxKey, EC, false, ['deriveKey']); render();
+  } else K.pin = store.get('pin-' + code);
+  S.since = Date.now(); let chain = Promise.resolve();
+  const topics = (S.host ? ['/h'] : ['/s', '/e']).map(t => K.topic + t);
+  S.links = SERVERS.map(u => connect(u, topics, (t, b, r) => { chain = chain.then(() => S.host ? hostGot(b) : playerGot(t, b, r)).catch(() => {}) }, () => { S.host ? push() : S.pongs = 0; net() }));
+  wake();
+}
+let n = 0;
+setInterval(() => { // نبض: إعادة إرسال اللي ما وصل
+  if (!K) return; n++; net();
+  if (S.host){ if (n % 3 === 0) beat(); return }
+  if (!S.room){ if (!S.msg && Date.now() - S.since > 16000){ S.msg = { soft:true, t: online() ? 'ما لقينا هالغرفة. تأكد من الرمز، وإن المضيف فاتح اللعبة عنده.' : 'ما قدرنا نتصل. تأكد من الإنترنت وحدّث الصفحة.' }; render() } return }
+  if ((S.pongs || 0) < 4 || n % 25 === 0) toHost({ t:'ping', a:Date.now() });
+  if (S.joinName) toHost({ t:'join', name:S.joinName });
+  if (S.wait && !S.wait.ok && S.wait.round === S.room.round && S.room.status === 'question' && now() < S.room.end + 1200) send();
+}, 1200);
+
+/* ---------- أي شاشة نعرض ---------- */
+const over = () => S.room.status !== 'question' || now() >= S.room.end;
+function pick(){
+  if (S.msg) return 'msg'; if (!S.room) return 'load'; const st = S.room.status;
+  if (S.host) return st === 'finished' ? 'final' : S.asking ? 'compose' : st === 'lobby' ? 'lobby' : st === 'revealed' ? 'results' : 'live' + S.room.round + (over() ? 'e' : '');
+  if (S.room.out.includes(S.id)){ S.msg = { t:'المضيف أخرجك من الغرفة.' }; return 'msg' }
+  if (mine()) return st === 'finished' ? 'final' : st === 'lobby' ? 'wait' : st === 'revealed' ? 'results' : 'play' + S.room.round;
+  if (st === 'finished'){ S.msg = { t:'هالغرفة مقفلة، اللعبة انتهت.' }; return 'msg' }
+  return 'join';
+}
+function fail(t){ S.msg = { t }; show('msg') }
+function show(v){
+  const V = views[v.replace(/\d.*$/, '')];
+  const fresh = v !== S.view;
+  if (fresh){
+    S.view = v; app.innerHTML = V.html(); window.scrollTo(0, 0); V.mount?.();
+    const inRoom = !!S.room && !['msg', 'load', 'join'].includes(v);
+    $('top').hidden = !inRoom; $('tcode').textContent = inRoom ? 'غرفة ' + S.code : ''; $('exit').hidden = S.host;
+  }
+  V.update?.();
+  if (fresh) clock();
+}
+const render = () => { if (!S.left && S.code) show(pick()) };
+
+/* ---------- قطع مشتركة ---------- */
+const ring = c => `<div class="ring ${c}" id="ring" role="timer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="a" cx="60" cy="60" r="52"/><circle class="b" id="arc" cx="60" cy="60" r="52"/></svg><b id="num"></b></div>`;
+const bub = '<div class="bub" aria-hidden="true"><span>؟</span><span>ب</span><span>!</span></div>';
+const board = () => ranked().map((p, i) => `<li><span class="pts">${i + 1}</span>${av(p.id, p.name)}<span class="n ${p.id === S.id && !S.host ? 'me' : ''}">${esc(p.name)}</span>${S.host
+  ? `<button class="mini" data-a="tot" data-u="${esc(p.id)}" data-v="-1" aria-label="انقص نقطة">−</button><button class="mini pts" data-a="setpt" data-u="${esc(p.id)}" aria-label="اكتب النقاط">${+p.score}</button><button class="mini" data-a="tot" data-u="${esc(p.id)}" data-v="1" aria-label="زد نقطة">+</button>`
+  : `<span class="pts">${+p.score} نقطة</span>`}</li>`).join('') || '<li class="soft">ما فيه لاعبين</li>';
+const kickList = () => S.room.p.map(p => `<li>${av(p.id, p.name)}<span class="n">${esc(p.name)}</span><button class="mini" data-a="kick" data-u="${esc(p.id)}">إخراج</button></li>`).join('');
+function sorted(){
+  const c = {}, l = G.p.filter(p => G.ans[p.id]).map(p => ({ id:p.id, name:p.name, text:G.ans[p.id].text, at:G.ans[p.id].at, g:G.keys[p.id] ?? norm(G.ans[p.id].text), pts:G.pts[p.id] || 0 })).sort((a, b) => a.at - b.at);
+  l.forEach(a => c[a.g] = (c[a.g] || 0) + 1); l.forEach(a => a.dup = c[a.g] > 1); return l;
+}
+function guess(l){ const r = [...new Map(l.map(a => [a.g, a])).values()]; for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (!G.nope.includes(r[i].g + '|' + r[j].g) && near(r[i].text, r[j].text)) return [r[i], r[j]]; return null }
+const people = n => n === 2 ? 'شخصين' : n + (n > 10 ? ' شخص' : ' أشخاص');
+function grouped(l, edit){
+  const solo = l.filter(a => !a.dup), g = new Map(), mg = edit && solo.some(a => a.id === S.merging) ? S.merging : null, sug = edit && !mg && guess(l);
+  l.filter(a => a.dup).forEach(a => g.set(a.g, [...(g.get(a.g) || []), a]));
+  const here = a => `<button class="mini here" data-a="mergeto" data-u="${esc(a.id)}">ادمجها هنا</button>`;
+  const pt = a => edit ? (mg ? '' : `<span class="step">${a.pts ? `<button class="mini" data-a="pt" data-u="${esc(a.id)}" data-v="-1" aria-label="انقص نقطة">−</button>` : ''}<button class="mini y ${a.pts ? 'on' : ''}" data-a="pt" data-u="${esc(a.id)}" data-v="1" aria-label="زد نقطة لـ ${esc(a.name)}"><bdi dir="ltr">+${a.pts || 1}</bdi></button></span>`) : a.pts ? `<span class="pts" dir="ltr">+${+a.pts}</span>` : '';
+  return `${sug ? `<div class="sug"><p>يمكن نفس الإجابة: <b>${esc(sug[0].text)}</b> و<b>${esc(sug[1].text)}</b></p><div class="row"><button class="mini here" data-a="same" data-u="${esc(sug[0].id)}" data-w="${esc(sug[1].id)}">نعم، متكررة</button><button class="mini" data-a="nope" data-u="${esc(sug[0].id)}" data-w="${esc(sug[1].id)}">لا، مختلفة</button></div></div>` : ''}
+    <h2 class="ok">غير المتكرر <span>${solo.length}</span></h2><ul class="list" id="solo">${solo.map(a => `<li class="ans good"><div class="w"><b>${esc(a.text)}</b><span><bdi>${esc(a.name)}</bdi></span></div>${pt(a)}${!edit ? '' : mg ? (mg === a.id ? '<button class="mini" data-a="merge">إلغاء</button>' : here(a)) : `<button class="mini" data-a="merge" data-u="${esc(a.id)}">دمج</button>`}</li>`).join('') || '<li class="soft">ما فيه إجابة مختلفة</li>'}</ul>
+    <h2 class="rep">المتكرر <span>${g.size}</span></h2><ul class="list" id="dups">${[...g.values()].map(v => `<li class="grp"><div class="gh"><b>${esc(v[0].text)}</b><span class="pts">${people(v.length)}</span>${mg ? here(v[0]) : ''}</div>${v.map(a => `<div class="gm"><span class="n"><bdi>${esc(a.name)}</bdi>${a.text !== v[0].text ? ` <span class="soft">(${esc(a.text)})</span>` : ''}</span>${pt(a)}${edit && !mg ? `<button class="mini" data-a="split" data-u="${esc(a.id)}">فصل</button>` : ''}</div>`).join('')}</li>`).join('') || '<li class="soft">ما فيه تكرار</li>'}</ul>`;
+}
+
+function verdict(){ // نتيجة اللاعب نفسه فوق
+  if (S.host) return ''; const l = S.room.res || [], a = l.find(x => x.id === S.id); if (!a) return '';
+  const w = l.filter(x => x.g === a.g && x.id !== a.id).map(x => x.name);
+  return a.dup ? `<div class="ver no"><b>إجابتك متكررة</b><span>نفس إجابة ${esc(w.slice(0, 3).join('، '))}${w.length > 3 ? ` و${w.length - 3} غيرهم` : ''}</span></div>` : `<div class="ver yes"><b>إجابتك مختلفة!</b><span>ما قالها أحد غيرك${a.pts ? `، وأخذت ${a.pts === 1 ? 'نقطة' : esc(a.pts) + ' نقاط'}` : ''}</span></div>`;
+}
+
+/* ---------- الشاشات ---------- */
+const views = {
+  load: { html: () => '<div><div class="spin"></div><p class="center soft">ندخلك الغرفة…</p></div>' },
+  msg: { html: () => `<div class="card center" style="margin-top:20vh"><h2>${esc(S.msg.t)}</h2><button class="btn" data-a="home">الصفحة الرئيسية</button></div>` },
+  home: { html: () => { const l = store.get('last'), g = l && load('room-' + l); return `<div class="center" style="padding-top:5vh">${bub}<h1>غرفة الأسئلة</h1><p class="soft">اسأل، وحط الوقت، وشوف مين إجابته مختلفة.</p></div>
+    <div class="card"><label for="nm">اسمك</label><input class="in" id="nm" maxlength="18" autocomplete="nickname" placeholder="مثال: عبدالله"><p class="err" id="err" role="alert"></p><button class="btn" data-a="create">إنشاء غرفة</button>${g && g.status !== 'finished' ? `<button class="btn g" data-a="resume" data-v="${esc(l)}">ارجع لغرفتك ${esc(l)}</button>` : ''}</div>
+    <div class="card"><label for="cd">عندك رمز غرفة؟</label><div class="row"><input class="in" id="cd" maxlength="5" dir="ltr" autocapitalize="characters" autocomplete="off" placeholder="ABC23" style="text-align:center"><button class="btn t" data-a="gocode">دخول</button></div></div>` },
+    mount(){ $('nm').value = store.get('name') || '' } },
+  join: { html: () => `<div class="center" style="padding-top:4vh">${bub}<p class="soft">غرفة ${esc(S.room.host)}</p><div class="code">${esc(S.code)}</div></div>
+    <div class="card"><label for="nm">وش اسمك؟</label><input class="in" id="nm" maxlength="18" autocomplete="nickname"><p class="err" id="err" role="alert"></p><button class="btn" data-a="join" id="jb">دخول</button></div>`,
+    mount(){ $('nm').value = store.get('name') || '' },
+    update(){ $('jb').disabled = !!S.joinName; $('jb').textContent = S.joinName ? 'ندخلك…' : 'دخول'; if (S.joinErr) $('err').textContent = S.joinErr } },
+  lobby: { html: () => `<div class="card"><p class="center soft">رمز الغرفة</p><div class="code">${esc(S.code)}</div>${linkFor(S.code) ? `<p class="lnk" dir="ltr" id="lnk">${esc(linkFor(S.code))}</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(invite())}">أرسل في الواتساب</a><div class="row"><button class="btn t" data-a="copy">نسخ الرابط</button><button class="btn g" data-a="copycode">نسخ الرمز</button></div><button class="btn g" data-a="share">مشاركة في تطبيق ثاني</button><p class="center soft small">بعد ما ترسله ارجع للعبة وخلها مفتوحة، عشان يدخلون.</p>${WEB ? '' : '<button class="txt" data-a="nosite">غيّر رابط الموقع</button>'}`
+      : `<div class="sug"><p><b>باقي الرابط.</b> أنت فاتح اللعبة من ملف، وأخوياك ما يقدرون يفتحون ملف من جوالك. ارفع اللعبة على موقع مثل <bdi dir="ltr">tiiny.host</bdi>، والصق رابطها هنا:</p><input class="in" id="su" dir="ltr" inputmode="url" autocomplete="off" placeholder="https://" aria-label="رابط الموقع"><p class="err" id="err" role="alert"></p><button class="btn" data-a="site">حفظ الرابط</button></div>`}</div>
+    <div class="card"><h2>اللاعبين <span class="pts" id="cnt"></span></h2><ul class="list" id="pl"></ul></div><button class="btn" data-a="compose">سؤال جديد</button>`,
+    update(){ $('cnt').textContent = S.room.p.length; $('pl').innerHTML = kickList() || '<li class="soft">أرسل الرابط، وأول ما يدخلون يطلعون هنا.</li>' } },
+  compose: { html: () => `<div class="card"><label for="qt">السؤال</label><textarea class="in" id="qt" rows="3" maxlength="200" placeholder="مثال: حيوان بحرف ب"></textarea><button class="btn t" data-a="random">سؤال عشوائي</button><div class="chips">${CAT.map(c => `<button type="button" data-a="cat" data-v="${c}">${c}</button>`).join('')}</div></div>
+    <div class="card"><h2>الوقت</h2><div class="times">${[10, 15, 30, 60].map(s => `<button type="button" data-a="secs" data-v="${s}">${s}</button>`).join('')}</div><label for="cs">أو حدده بنفسك (5 إلى 300 ثانية)</label><input class="in" id="cs" inputmode="numeric" maxlength="3"></div>
+    <p class="err" id="err" role="alert"></p><button class="btn" data-a="send">إرسال السؤال</button><button class="btn g" data-a="back">رجوع</button><details class="card dt"><summary><b id="cnt"></b></summary><ul class="list" id="pl"></ul></details>`,
+    mount(){ $('qt').value = S.qDraft; $('cs').value = S.secs; $('qt').oninput = e => S.qDraft = e.target.value; $('cs').oninput = e => { S.secs = +digits(e.target.value) || 0; this.update() }; $('qt').focus() },
+    update(){ document.querySelectorAll('.times button').forEach(b => { const on = +b.dataset.v === S.secs; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) }); $('cnt').textContent = `اللاعبين (${S.room.p.length})`; $('pl').innerHTML = kickList() || '<li class="soft">ما دخل أحد للحين</li>' } },
+  live: { html: () => { const e = over(); return `<div class="card"><div class="row" style="align-items:center">${e ? '' : ring('s')}<div><p class="soft small">السؤال ${S.room.round}</p><h2 style="overflow-wrap:anywhere">${esc(S.room.q)}</h2></div></div></div>
+    <div class="card"><h2 id="cnt"></h2>${e ? '<p class="soft small">اضغط +1 عند اللي تبي تعطيه نقطة.</p><button class="btn t" data-a="allsolo" id="as">نقطة لكل المختلفين</button>' : ''}<div class="grs" id="al"></div></div>
+    ${e ? '<button class="btn" data-a="reveal">كشف الإجابات</button><details class="card dt"><summary><b>مجموع النقاط</b></summary><ul class="list" id="bd"></ul></details>' : '<div class="row"><button class="btn t" data-a="more">زد 10 ثواني</button><button class="btn r" data-a="endnow">إنهاء الآن</button></div>'}` },
+    update(){ const e = over(), l = sorted(); $('cnt').textContent = !e && l.length && l.length === G.p.length ? 'الكل جاوب' : `جاوب ${l.length} من ${G.p.length}`; if ($('as')) $('as').hidden = !l.some(a => !a.dup && !a.pts); $('al').innerHTML = l.length ? grouped(l, e) : `<p class="soft">${e ? 'ما وصلت أي إجابة' : 'ننتظر أول إجابة…'}</p>`; if ($('bd')) $('bd').innerHTML = board() } },
+  results: { html: () => `${verdict()}<div class="card"><p class="soft small">السؤال ${S.room.round}</p><h2 style="overflow-wrap:anywhere">${esc(S.room.q)}</h2>${S.room.res?.length ? `<div class="grs">${grouped(S.room.res, false)}</div>` : '<p class="soft">ما جاوب أحد</p>'}</div>
+    <div class="card"><h2>الترتيب</h2><ul class="list" id="bd"></ul></div>${S.host ? '<button class="btn" data-a="compose">السؤال التالي</button><button class="btn g" data-a="share">أرسل الرابط لأحد ثاني</button><button class="btn r" data-a="finish">إنهاء اللعبة</button>' : '<p class="center soft">ننتظر السؤال التالي…</p>'}`,
+    update(){ $('bd').innerHTML = board() } },
+  wait: { html: () => `<div class="center" style="padding-top:5vh">${bub}<h2>أنت داخل، جهّز نفسك</h2><p class="soft">أول ما يرسل ${esc(S.room.host)} السؤال يطلع لك هنا.</p></div><div class="card"><h2>في الغرفة <span class="pts" id="cnt"></span></h2><ul class="list" id="pl"></ul></div>`,
+    update(){ $('cnt').textContent = S.room.p.length; $('pl').innerHTML = S.room.p.map(p => `<li>${av(p.id, p.name)}<span class="n ${p.id === S.id ? 'me' : ''}">${esc(p.name)}</span></li>`).join('') } },
+  play: { html: () => `<div class="play">${ring('')}<p class="q">${esc(S.room.q)}</p><form id="af" class="play"><input class="in" id="ans" maxlength="100" autocomplete="off" enterkeyhint="send" aria-label="إجابتك" placeholder="اكتب إجابتك"><button class="btn" id="sb">إرسال</button></form><p class="sent" id="st" role="status" hidden></p><p class="center soft" id="pc"></p></div>`,
+    mount(){ const i = $('ans'); i.value = S.draft ?? ''; i.oninput = () => { S.draft = i.value; render() }; $('af').onsubmit = e => { e.preventDefault(); submit() }; i.focus({ preventScroll:true }) },
+    update(){ const e = over(), d = (S.draft || '').trim(), same = S.sent !== null && d === S.sent, going = S.wait && !S.wait.ok && (!e || S.room.status === 'question' && now() < S.room.end + 1500);
+      $('ans').disabled = e; $('sb').hidden = e; $('sb').disabled = !d || same || going && d === S.wait.text; $('sb').textContent = S.sent !== null ? 'تعديل الإجابة' : 'إرسال';
+      if (e && S.sent !== null && !same && !going) $('ans').value = S.sent;
+      const t = going ? 'نرسل إجابتك…' : e ? (S.sent !== null ? 'وصلت إجابتك ✓ ننتظر الكشف' : 'انتهى الوقت وما وصلت لك إجابة') : S.sent !== null ? (same ? 'وصلت إجابتك ✓' : 'وصلت إجابتك السابقة، أرسل التعديل') : '';
+      $('pc').textContent = `جاوب ${Object.keys(S.room.got).length} من ${S.room.p.length}`; $('st').hidden = !t; $('st').textContent = t; $('st').classList.toggle('bad', e && S.sent === null && !going) } },
+  final: { html: () => `<h1 class="center" style="font-size:36px">انتهت اللعبة</h1><div class="pod" id="pod"></div><div class="card"><h2>الترتيب النهائي</h2><ul class="list" id="bd"></ul></div>${S.host ? '<button class="btn" data-a="again">لعبة جديدة بنفس اللاعبين</button>' : ''}<button class="btn g" data-a="home">الصفحة الرئيسية</button>`,
+    mount: confetti,
+    update(){ const r = ranked(); $('pod').innerHTML = [1, 0, 2].map(i => `<div class="p${i + 1}">${r[i] ? `<b>${esc(r[i].name)}</b><span class="pts">${+r[i].score}</span><i>${i + 1}</i>` : ''}</div>`).join(''); $('bd').innerHTML = board() } }
+};
+function confetti(){
+  const c = ['#ffd60a', '#2ee6d0', '#ff5468', '#f4f7ff'];
+  for (let i = 0; i < 70; i++){ const e = document.createElement('i'); e.className = 'cf'; e.style.cssText = `left:${Math.random() * 100}vw;background:${c[i % 4]};--x:${Math.random() * 160 - 80}px;animation-duration:${2.4 + Math.random() * 2.4}s;animation-delay:${Math.random() * 1.2}s`; document.body.append(e); setTimeout(() => e.remove(), 6500) }
+}
+
+/* ---------- الأزرار ---------- */
+const err = t => { const e = $('err'); if (e) e.textContent = t };
+function readName(){ const n = cleanName($('nm').value); if (!n){ err('اكتب اسمك أول.'); return null } store.set('name', n); return n }
+async function copy(t, done){
+  let ok = true;
+  try { await navigator.clipboard.writeText(t) } catch { const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.focus(); a.setSelectionRange(0, t.length); try { ok = document.execCommand('copy') } catch { ok = false } a.remove() }
+  toast(ok ? done : 'جوالك منع النسخ. اضغط مطوّل على الرابط وانسخه.');
+}
+const P = u => G.p.find(p => p.id === u), A = u => sorted().find(a => a.id === u);
+const go = code => { try { history.replaceState(null, '', location.pathname + '?room=' + code) } catch {} return enter(code) };
+const acts = {
+  home(){ S.left = true; try { history.replaceState(null, '', location.pathname) } catch {} location.reload() },
+  gocode(){ const c = $('cd').value.trim().toUpperCase(); return c ? go(c) : $('cd').focus() },
+  resume(b){ return go(b.dataset.v) },
+  async create(){
+    const host = readName(); if (!host) return; const code = newCode(), s = await sub.generateKey(SG, true, ['sign', 'verify']), b = await sub.generateKey(EC, true, ['deriveKey']);
+    G = { code, host, status:'lobby', round:0, q:'', secs:0, start:0, end:0, p:[], out:[], ans:{}, keys:{}, pts:{}, nope:[], res:null, v:0, signKey: await sub.exportKey('jwk', s.privateKey), boxKey: await sub.exportKey('jwk', b.privateKey), signPub: b64(await sub.exportKey('raw', s.publicKey)), boxPub: b64(await sub.exportKey('raw', b.publicKey)) };
+    save(); if (!load('room-' + code)) return err('المتصفح مانع الحفظ. افتح اللعبة من نافذة عادية، مو تصفح خفي.'); return go(code);
+  },
+  join(){ const n = readName(); if (!n) return; err(''); S.joinErr = ''; S.joinName = n; render(); return toHost({ t:'join', name:n }) },
+  async leave(){ if (!await ask('تطلع من الغرفة؟ بتروح نقاطك.', 'خروج')) return; await toHost({ t:'leave' }); await new Promise(r => setTimeout(r, 400)); acts.home() },
+  copy(){ return copy(linkFor(S.code), 'انتسخ الرابط') },
+  copycode(){ return copy(S.code, 'انتسخ الرمز') },
+  async share(){ if (navigator.share) try { return await navigator.share({ text:invite() }) } catch (e) { if (e.name === 'AbortError') return } return copy(invite(), 'انتسخ الرمز والرابط، الصقه عند أخوياك') },
+  site(){ let u; try { u = new URL($('su').value.trim()) } catch {} if (u?.protocol !== 'https:') return err('الصق الرابط كامل، يبدأ بـ https://'); store.set('site', u.href.split(/[?#]/)[0]); S.view = null; render() },
+  nosite(){ store.set('site', ''); S.view = null; render() },
+  random(){ S.qDraft = Math.random() < .3 ? rnd(ANY) : rnd(CAT) + ' بحرف ' + rnd(LET); $('qt').value = S.qDraft },
+  cat(b){ S.qDraft = b.dataset.v + ' بحرف ' + rnd(LET); $('qt').value = S.qDraft },
+  more(){ if (over()) return; G.end += 10000; G.secs += 10; push() },
+  allsolo(){ sorted().filter(a => !a.dup && !a.pts).forEach(a => { G.pts[a.id] = 1; P(a.id).score++ }); push() },
+  async kick(b){ const p = P(b.dataset.u); if (!p || !await ask(`تخرج ${p.name} من الغرفة؟`, 'إخراج')) return; G.out.push(p.id); drop(p.id); push() },
+  compose(){ S.asking = true; render() }, back(){ S.asking = false; render() },
+  secs(b){ S.secs = +b.dataset.v; $('cs').value = S.secs; render() },
+  send(){
+    const q = S.qDraft.trim(); if (!q) return err('اكتب السؤال أول.');
+    if (!Number.isInteger(S.secs) || S.secs < 5 || S.secs > 300) return err('الوقت لازم يكون من 5 إلى 300 ثانية.');
+    const t = Date.now(); G.p.forEach(p => p.shown = p.score); Object.assign(G, { status:'question', round:G.round + 1, q, secs:S.secs, start:t, end:t + S.secs * 1000, ans:{}, keys:{}, pts:{}, nope:[], res:null });
+    Object.assign(S, { qDraft:'', asking:false, merging:null, lastTick:null }); push();
+  },
+  endnow(){ G.status = 'ended'; push() },
+  pt(b){ const u = b.dataset.u, v = +b.dataset.v; G.pts[u] = (G.pts[u] || 0) + v; P(u).score += v; push() },
+  tot(b){ P(b.dataset.u).score += +b.dataset.v; push() },
+  async setpt(b){ const p = P(b.dataset.u), v = await ask('نقاط ' + p.name, 'حفظ', p.score); if (v === null) return; const n = parseInt(digits(v), 10); if (!Number.isInteger(n) || Math.abs(n) > 1e6) return toast('اكتب رقم صحيح'); p.score = n; push() },
+  merge(b){ S.merging = b.dataset.u || null; render() },
+  mergeto(b){ const t = A(b.dataset.u); if (t && S.merging) { G.keys[S.merging] = t.g; G.keys[t.id] = t.g } S.merging = null; push() },
+  split(b){ const u = b.dataset.u, a = A(u), k = 'solo-' + u; sorted().filter(x => x.g === a.g && x.id !== u).forEach(x => G.nope.push(x.g + '|' + k, k + '|' + x.g)); G.keys[u] = k; push() },
+  same(b){ const x = A(b.dataset.u), y = A(b.dataset.w); sorted().filter(a => a.g === y.g).forEach(a => G.keys[a.id] = x.g); push() },
+  nope(b){ const x = A(b.dataset.u), y = A(b.dataset.w); G.nope.push(x.g + '|' + y.g, y.g + '|' + x.g); push() },
+  reveal(){ if (G.status === 'revealed') return; G.res = sorted().map(({ id, name, text, g, dup, pts }) => ({ id, name, text, g, dup, pts })); G.status = 'revealed'; push() },
+  async finish(){ if (await ask('تنهي اللعبة وتطلع النتيجة النهائية؟', 'إنهاء اللعبة')){ G.status = 'finished'; push() } },
+  again(){ G.p.forEach(p => p.score = p.shown = 0); G.status = 'lobby'; G.res = null; push() }
+};
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const lock = b.classList.contains('btn') && b.id !== 'jb'; if (lock) b.disabled = true;
+  try { await acts[b.dataset.a](b) } catch (x) { console.error(x); toast('ما ضبطت، جرّب مرة ثانية') }
+  if (lock) b.disabled = false;
+});
+app.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const a = { nm: S.view === 'join' ? 'join' : 'create', cd:'gocode' }[e.target.id]; if (a){ e.preventDefault(); app.querySelector(`[data-a=${a}]`).click() } });
+
+/* ---------- الصوت والمؤقت ---------- */
+let ac, muted = store.get('mute') === '1';
+addEventListener('pointerdown', () => { try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume() } catch {} });
+function tick(last){ if (muted || ac?.state !== 'running') return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = last ? 520 : 880; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + (last ? .4 : .09)); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .45) }
+function drawMute(){ $('mute').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>${muted ? '<path d="M17 9l5 6M22 9l-5 6"/>' : '<path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/>'}</svg>`; $('mute').setAttribute('aria-label', muted ? 'شغّل الصوت' : 'اكتم الصوت') }
+$('mute').onclick = () => { muted = !muted; store.set('mute', muted ? '1' : '0'); drawMute() }; drawMute();
+function clock(){
+  const r = S.room; if (!r || !/^(play|live)/.test(S.view)) return;
+  if (r.status !== 'question'){ if ($('ring')){ $('num').textContent = '0'; $('arc').style.strokeDashoffset = 326.7; $('ring').classList.remove('hot') } return }
+  const left = Math.min(r.secs * 1000, Math.max(0, r.end - now())), s = Math.ceil(left / 1000);
+  if ($('ring')){ $('num').textContent = s; $('arc').style.strokeDashoffset = 326.7 * (1 - left / (r.secs * 1000)); $('ring').classList.toggle('hot', s <= 5 && s > 0) }
+  if (s <= 5 && s !== S.lastTick && !(S.lastTick === null && s === 0)) tick(s === 0); S.lastTick = s;
+  if (S.view.startsWith('play') && left > 0 && left < 1300 && !S.autoSent){ S.autoSent = true; submit() } // يرسل المكتوب قبل لا يقفل الوقت
+  if (left === 0 && !S.view.endsWith('e') && now() < r.end + 2500) render();
+}
+setInterval(clock, 100);
+
+/* ---------- الاتصال والشاشة ولوحة المفاتيح ---------- */
+function net(){
+  const up = online(), quiet = !S.host && S.room && S.room.status !== 'finished' && Date.now() - Math.max(S.heard, S.since) > 14000;
+  const t = !K || S.view === 'msg' || S.view === 'load' ? '' : !navigator.onLine || !up && Date.now() - S.since > 5000 ? 'الاتصال مقطوع، نحاول نرجّعك…' : quiet ? 'المضيف مو فاتح اللعبة الحين، ننتظره يرجع…' : '';
+  $('net').textContent = t; $('net').hidden = !t;
+}
+async function wake(){ try { await navigator.wakeLock?.request('screen') } catch {} }
+const back = () => { if (document.hidden || !K) return; S.links.forEach(l => l.wake()); S.pongs = 0; S.rtt = Infinity; if (S.host) beat(); wake(); net() };
+document.addEventListener('visibilitychange', back); addEventListener('online', back); addEventListener('offline', net);
+const vv = window.visualViewport; let tall = innerHeight, wide = innerWidth;
+const kb = () => { if (innerWidth !== wide){ wide = innerWidth; tall = 0 } tall = Math.max(tall, innerHeight); const on = (vv ? vv.height : innerHeight) < tall * .78 && /INPUT|TEXTAREA/.test(document.activeElement?.tagName); if (on !== document.body.classList.contains('kb')){ document.body.classList.toggle('kb', on); if (on && $('ans')) window.scrollTo(0, 0) } };
+vv?.addEventListener('resize', kb); addEventListener('resize', kb); addEventListener('focusin', kb); addEventListener('focusout', () => setTimeout(kb, 60));
+
+(async () => {
+  S.tok = store.get('me') || hex(crypto.getRandomValues(new Uint8Array(20))); store.set('me', S.tok); S.id = await idOf(S.tok);
+  const c = new URLSearchParams(location.search).get('room'); c ? enter(c.trim().toUpperCase()) : show('home');
+})();
+</script>
+</body>
+</html>
